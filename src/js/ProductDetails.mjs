@@ -1,5 +1,4 @@
-import { updateCartCount } from './utils.mjs';
-
+import { updateCartCount, alertMessage } from './utils.mjs';
 
 export default class ProductDetails {
     constructor(productId, dataSource) {
@@ -30,20 +29,22 @@ export default class ProductDetails {
         updateCartCount();
     }
 
-   addToCart() {
-    this.addProductToCart();
+    addToCart() {
+        this.addProductToCart();
 
-    const cartIcon = document.querySelector('.cart');
+        alertMessage(`${this.product.NameWithoutBrand} successfully added to cart!`);
 
-    if (cartIcon) {
-        cartIcon.classList.remove('cart-animate');
+        const cartIcon = document.querySelector('.cart');
 
-        // Restart the animation for consecutive additions
-        void cartIcon.offsetWidth;
+        if (cartIcon) {
+            cartIcon.classList.remove('cart-animate');
 
-        cartIcon.classList.add('cart-animate');
+            // Restart the animation for consecutive additions
+            void cartIcon.offsetWidth;
+
+            cartIcon.classList.add('cart-animate');
+        }
     }
-}
 
     renderProductDetails() {
         const categoryName = this.product.Category

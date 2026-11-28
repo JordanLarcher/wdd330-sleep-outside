@@ -92,6 +92,7 @@ export default class CheckoutProcess {
         }));
     }
 
+
     async checkout(form) {
         this.calculateOrderTotal();
         const order = formDataToJSON(form);
@@ -102,6 +103,16 @@ export default class CheckoutProcess {
         order.tax = this.tax.toFixed(2);
         order.items = this.packageItems(this.list);
 
-        return await this.externalServices.checkout(order);
+        try {
+            const response = await this.externalServices.checkout(order);
+
+            localStorage.removeItem(this.key);
+            window.location.href = '/checkout/success.html';
+
+            return response;
+        } catch (err) {
+            console.error('Checkout error:', err);
+            throw err;
+        }
     }
 }
