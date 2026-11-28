@@ -46,6 +46,12 @@ export default class ProductDetails {
 }
 
     renderProductDetails() {
+        const categoryName = this.product.Category
+            .split('-')
+            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(' ');
+        document.getElementById('breadcrumb').textContent = categoryName;
+
         document.getElementById('product-brand').textContent =
             this.product.Brand.Name;
 

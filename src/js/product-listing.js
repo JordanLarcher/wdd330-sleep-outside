@@ -20,4 +20,7 @@ document.querySelector('.products h2').textContent =
 const dataSource = new ExternalServices();
 const htmlElement = document.querySelector('.product-list');
 const productList = new ProductList(category, dataSource, htmlElement);
-productList.init();
+productList.init().then(() => {
+  document.querySelector('#breadcrumb').textContent =
+    `${categoryName}→(${productList.list.length} items)`;
+});
