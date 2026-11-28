@@ -1,4 +1,4 @@
-import { loadHeaderFooter, updateCartCount } from './utils.mjs';
+import { loadHeaderFooter, updateCartCount, alertMessage } from './utils.mjs';
 import CheckoutProcess from './CheckoutProcess.mjs';
 import ExternalServices from './ExternalServices.mjs';
 
@@ -14,7 +14,6 @@ async function init() {
   await loadHeaderFooter();
   updateCartCount();
   checkout.init();
-  console.log('Checkout initiated.');
   const zipInput = document.querySelector('#zip');
 
   zipInput.addEventListener('change', () => {
@@ -26,10 +25,14 @@ async function init() {
     event.preventDefault();
 
     try {
-      const response = await checkout.checkout(checkoutForm);
-      console.log('Checkout response:', response);
+      await checkout.checkout(checkoutForm);
     } catch (error) {
-      console.error('Checkout failed:', error);
+
+      const message = error.message && typeof error.message === 'object'
+        ? Object.values(error.message).join(' ')
+        : error.message || 'Sorry, your order could not be completed. Please check your information and try again.';
+
+      alertMessage(message);
     }
   });
 }

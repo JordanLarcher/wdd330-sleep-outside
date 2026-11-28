@@ -70,3 +70,29 @@ export function updateCartCount() {
     cartCountElement.textContent = cartItems.length;
   }
 }
+
+export function alertMessage(message, scroll = true) {
+  const alert = document.createElement('div');
+  alert.classList.add('alert');
+
+  const messageText = document.createElement('span');
+  messageText.textContent = message;
+
+  const closeButton = document.createElement('button');
+  closeButton.type = 'button';
+  closeButton.textContent = '×';
+  closeButton.setAttribute('aria-label', 'Close alert');
+
+  alert.append(messageText, closeButton);
+
+  closeButton.addEventListener('click', () => {
+    alert.remove();
+  });
+
+  const main = document.querySelector('main');
+  main.prepend(alert);
+
+  if (scroll) {
+    window.scrollTo(0, 0);
+  }
+}
