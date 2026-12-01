@@ -1,0 +1,27 @@
+#items {
+    list-style: none;
+    padding: 0;
+}
+
+#items li {
+    padding: 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+li[data-category="fruit"] {
+    background-color: lightyellow;
+}
+
+li[data-category="vegetable"] {
+    background-color: lightgreen;
+}
+
+li[data-category="dairy"] {
+    background-color: lightblue;
+}
+
+#items li:hover {
+    outline: 2px solid gray;
+}
